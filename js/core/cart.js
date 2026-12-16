@@ -25,9 +25,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function summary(ls) {
-    return "Kala Weave order request\n" + ls.map(function (l) {
+    return "Hello Kala Weave, I would like to order:\n\n" + ls.map(function (l) {
       return "- " + l.name + (l.steps ? " x " + l.qty : " (" + l.sub + ")") + ": " + money(l.total);
-    }).join("\n") + "\nTotal: " + money(ls.reduce(function (s, l) { return s + l.total; }, 0));
+    }).join("\n") + "\n\nTotal: " + money(ls.reduce(function (s, l) { return s + l.total; }, 0)) + "\n\nMy name: \nDelivery address: ";
   }
 
   function render() {
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     $("#cart-foot").innerHTML = '<p class="drawer__total"><span>Total</span><strong>' + money(ls.reduce(function (s, l) { return s + l.total; }, 0)) + "</strong></p>" +
       (KW.config.whatsapp
-        ? '<a class="btn btn--wide" target="_blank" rel="noopener" href="https://wa.me/' + KW.config.whatsapp + "?text=" + encodeURIComponent(summary(ls)) + '">Send order on WhatsApp</a>'
+        ? '<a class="btn btn--wide" target="_blank" rel="noopener" href="https://wa.me/' + KW.config.whatsapp + "?text=" + encodeURIComponent(summary(ls)) + '">Order on WhatsApp</a><p class="fine">WhatsApp opens with your order filled in. Add your name and address, then press send. We confirm delivery and payment in the chat.</p>'
         : '<button class="btn btn--wide" type="button" id="cart-copy">Copy order details</button><p class="fine">Online payment is not set up yet. Copy your order and send it to us.</p>');
 
     KW.$$("canvas[data-lot]", dlg).forEach(function (c) {

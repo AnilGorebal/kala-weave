@@ -52,7 +52,7 @@ To add a product, put `my-product.webp` in `assets/products/` and add a line wit
 - **Scrap rates are placeholders.** Set real ones in `js/data/fabrics.js`.
 - **Cloth used per product is an estimate** (`fabricKg` in `js/data/products.js`). It affects the "my own cloth" price.
 - **There is no server yet.** The bag and listings are saved in each visitor's own browser, so one person's listing is not visible to anyone else. `js/core/store.js` is the one file to connect to a database.
-- **There is no online payment.** Once a WhatsApp number is set in `config.js`, the bag sends the order there.
+- **There is no online payment.** The bag opens WhatsApp with the order filled in, sent to the number in `config.js`.
 - Remove the sample lots when real listings exist.
 
 ## Browser notes

@@ -8,7 +8,7 @@ KW.config = {
   /* Leave blank until you have them. While blank, the site hides the link
      and offers "Copy details" instead.
      whatsapp: country code + number, digits only, e.g. "919800000000" */
-  whatsapp: "",
+  whatsapp: "916361849956",
   email: "",
   instagram: "",
 
