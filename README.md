@@ -43,6 +43,8 @@ js/
 | Header and footer | `js/core/layout.js` |
 | Colours | the `:root` block in `css/base.css` |
 
+The picture and text shown when someone shares a link come from the `og:` tags at the top of each page. If the site moves to a new address, replace `https://anilgorebal.github.io/kala-weave/` in all four pages.
+
 To add a product, put `my-product.webp` in `assets/products/` and add a line with `id: "my-product"` to `products.js`.
 
 ## Before going live
