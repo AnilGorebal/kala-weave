@@ -19,7 +19,8 @@ document.addEventListener("DOMContentLoaded", function () {
         var p = KW.productById(l.id);
         return p && { key: l.key, qty: l.qty, name: p.name, sub: money(p.price) + " each", total: p.price * l.qty, img: "assets/products/" + p.id + ".webp", steps: true };
       }
-      var lot = KW.store.lots().find(function (x) { return x.id === l.id; });
+      /* sample lots are not for sale, so drop any that were added before */
+      var lot = !KW.sampleLots.some(function (x) { return x.id === l.id; }) && KW.store.lots().find(function (x) { return x.id === l.id; });
       return lot && { key: l.key, qty: 1, name: lot.title, sub: lot.kg + " kg at " + money(lot.priceKg) + " per kg", total: lot.priceKg * lot.kg, lot: lot };
     }).filter(Boolean);
   }
@@ -50,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     $("#cart-foot").innerHTML = '<p class="drawer__total"><span>Total</span><strong>' + money(ls.reduce(function (s, l) { return s + l.total; }, 0)) + "</strong></p>" +
       (KW.config.whatsapp
-        ? '<a class="btn btn--wide" target="_blank" rel="noopener" href="https://wa.me/' + KW.config.whatsapp + "?text=" + encodeURIComponent(summary(ls)) + '">Order on WhatsApp</a><p class="fine">WhatsApp opens with your order filled in. Add your name and address, then press send. We confirm delivery and payment in the chat.</p>'
+        ? '<a class="btn btn--wide" target="_blank" rel="noopener" href="' + KW.whatsapp(summary(ls)) + '">Order on WhatsApp</a><p class="fine">WhatsApp opens with your order filled in. Add your name and address, then press send. We confirm delivery and payment in the chat.</p>'
         : '<button class="btn btn--wide" type="button" id="cart-copy">Copy order details</button><p class="fine">Online payment is not set up yet. Copy your order and send it to us.</p>');
 
     KW.$$("canvas[data-lot]", dlg).forEach(function (c) {

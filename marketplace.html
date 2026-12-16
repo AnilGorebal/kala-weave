@@ -48,6 +48,7 @@
         <label><span class="sr">Sort by</span>
           <select class="input" id="lot-sort"><option value="">Newest first</option><option value="low">Cheapest per kg</option><option value="kg">Biggest lot</option></select></label>
       </div>
+      <p id="ask"></p>
       <p class="muted" id="lot-found" role="status"></p>
       <div class="lots" id="lots"></div>
     </section>
@@ -79,8 +80,8 @@
             <p class="muted">Suggested price</p>
             <p class="sell__worth num" id="suggest"></p>
             <p class="sell__line"><span>You would receive</span><strong class="num" id="receive"></strong></p>
-            <button class="btn btn--wide" type="submit">List my scraps</button>
-            <p class="fine">For now, listings are saved in this browser only. Your phone number is never shown.</p>
+            <button class="btn btn--wide" id="sell-submit" type="submit">List my scraps</button>
+            <p class="fine" id="sell-note">For now, listings are saved in this browser only. Your phone number is never shown.</p>
           </div>
         </aside>
       </form>

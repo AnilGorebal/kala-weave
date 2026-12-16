@@ -6,6 +6,7 @@ main { padding-bottom: var(--gap-section); }
 .filters { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .filters select.input { min-height: 46px; border-radius: 99px; width: 200px; padding-left: 20px; }
 #lot-found { margin-bottom: 18px; }
+.lot__example { min-height: 44px; display: grid; place-items: center; font-weight: 600; color: var(--ink-2); }
 
 /* ---------- lots ---------- */
 .lots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }

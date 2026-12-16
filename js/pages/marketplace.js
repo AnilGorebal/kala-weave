@@ -7,23 +7,31 @@ document.addEventListener("DOMContentLoaded", function () {
   chips.innerHTML = [["", "All fabrics"]].concat(Object.keys(KW.fabrics).map(function (k) { return [k, KW.fabrics[k].name]; }))
     .map(function (f) { return '<button class="chip" type="button" data-fabric="' + f[0] + '">' + f[1] + "</button>"; }).join("");
 
+  function offer(l) {
+    return "Hello Kala Weave, I have fabric scraps to sell:\n\n" + l.title +
+      "\nFabric: " + KW.fabrics[l.fabric].name + "\nCondition: " + KW.conditions[l.condition].name + "\nSize: " + KW.sizes[l.size].name + ", " + KW.sizes[l.size].note.toLowerCase() +
+      "\nWeight: " + l.kg + " kg\nMy price: " + money(l.priceKg) + " per kg, " + money(l.priceKg * l.kg) + " in total" +
+      "\nPickup area: " + l.place + "\nPhone: " + l.phone + "\n\nI will add a photo in this chat.";
+  }
+
   function card(l) {
-    var mine = !!l.mine;
+    var mine = !!l.mine, sample = KW.sampleLots.indexOf(l) > -1;
     return '<article class="lot"><div class="lot__pic">' +
       (l.photo ? '<img src="' + esc(l.photo) + '" alt="' + esc(l.title) + '">' : '<canvas data-lot="' + esc(l.id) + '" aria-hidden="true"></canvas>') +
       '<span class="lot__flag' + (mine ? " lot__flag--mine" : "") + '">' + (mine ? "Your listing" : "Sample") + "</span></div>" +
       '<div class="lot__text"><div><h2>' + esc(l.title) + '</h2><div class="lot__meta muted"><span>' + esc(l.kg) + " kg of " + KW.fabrics[l.fabric].name.toLowerCase() + ", " + esc(l.place) + "</span><span>" + KW.conditions[l.condition].name + ", " + KW.sizes[l.size].name.toLowerCase() + "</span></div></div>" +
       '<div class="lot__foot"><p class="lot__price num">' + money(l.priceKg) + " <small>per kg</small><br><small>" + money(l.priceKg * l.kg) + " for the lot</small></p>" +
       (mine ? '<button class="btn btn--small btn--quiet" type="button" data-delete="' + esc(l.id) + '">Delete</button>'
+        : sample ? '<span class="lot__example">Example only</span>'
             : '<button class="btn btn--small" type="button" data-add-lot="' + esc(l.id) + '" aria-label="Add ' + esc(l.title) + ' to bag">Add to bag</button>') +
-      "</div></div></article>";
+      "</div>" + (mine && KW.config.whatsapp ? '<a class="btn btn--small" target="_blank" rel="noopener" href="' + KW.whatsapp(offer(l)) + '">Send on WhatsApp</a>' : "") + "</div></article>";
   }
 
   function render() {
     var sort = $("#lot-sort").value, list = KW.store.lots().filter(function (l) { return !chosen || l.fabric === chosen; });
     if (sort) list.sort(function (a, b) { return sort === "low" ? a.priceKg - b.priceKg : b.kg - a.kg; });
     KW.$$(".chip", chips).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.fabric === chosen)); });
-    $("#lot-found").textContent = list.length + (list.length === 1 ? " lot" : " lots") + ". Lots marked Sample are examples to show how listings look.";
+    $("#lot-found").textContent = list.length + (list.length === 1 ? " lot" : " lots") + ". Lots marked Sample show how listings look and are not for sale.";
     $("#lots").innerHTML = list.map(card).join("");
     KW.$$("#lots canvas").forEach(function (c) { KW.lotPicture(c, list.find(function (l) { return l.id === c.dataset.lot; })); });
   }
@@ -95,15 +103,22 @@ document.addEventListener("DOMContentLoaded", function () {
     var bad = Object.keys(rules).filter(function (id) { return !check(id); });
     if (bad.length) return $("#" + bad[0]).focus();
     var c = choice();
-    var ok = KW.store.addListing({
+    var listing = {
       id: "u" + Date.now().toString(36), mine: true, title: $("#f-title").value.trim(), fabric: c.fabric, condition: c.condition, size: c.size,
       kg: c.kg, priceKg: Number(price.value), place: $("#f-place").value.trim(), phone: $("#f-phone").value.trim(), photo: photo
-    });
-    if (!ok) return KW.toast("Not saved: this browser is out of space. Try without the photo.");
+    };
+    if (!KW.store.addListing(listing)) return KW.toast("Not saved: this browser is out of space. Try without the photo.");
     form.reset(); photo = ""; priceTouched = false; $("#photo-text").textContent = "Add a photo (optional)"; preview();
     chosen = ""; $("#lot-sort").value = "";
-    show(0); window.scrollTo({ top: 0 }); KW.toast("Your scraps are listed");
+    show(0); window.scrollTo({ top: 0 }); KW.toast(KW.config.whatsapp ? "Press send in WhatsApp to finish" : "Your scraps are listed");
+    if (KW.config.whatsapp) window.open(KW.whatsapp(offer(listing)), "_blank", "noopener");
   });
+
+  if (KW.config.whatsapp) {
+    $("#sell-submit").textContent = "Offer scraps on WhatsApp";
+    $("#sell-note").textContent = "WhatsApp opens with these details filled in. Press send to reach us, and add your photo in the chat.";
+    $("#ask").innerHTML = 'Looking for a particular fabric? <a class="link" target="_blank" rel="noopener" href="' + KW.whatsapp("Hello Kala Weave, I am looking for fabric scraps.\n\nFabric: \nWeight needed: ") + '">Ask us on WhatsApp</a>';
+  }
 
   /* ---------- switch ---------- */
   var ready = false;

@@ -3,6 +3,11 @@ window.KW = window.KW || {};
 
 KW.money = function (n) { return "₹" + Math.round(n).toLocaleString("en-IN"); };
 
+/* A link that opens WhatsApp with a message typed in, or "" if no number is set in config.js. */
+KW.whatsapp = function (text) {
+  return KW.config.whatsapp ? "https://wa.me/" + KW.config.whatsapp + "?text=" + encodeURIComponent(text) : "";
+};
+
 /* Anything typed by a person goes through esc() before it becomes HTML. */
 KW.esc = function (s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {

@@ -134,7 +134,7 @@ dialog::backdrop { background: rgb(16 34 60 / .34); }
 .line .stepper { margin-top: 8px; }
 .empty { display: grid; gap: 12px; justify-items: start; padding-block: 18px; }
 
-.toast { position: fixed; z-index: 60; left: 50%; bottom: 26px; translate: -50% 24px; padding: 14px 24px; border-radius: 99px; background: rgb(255 255 255 / .85); font-weight: 600; opacity: 0; pointer-events: none; max-width: calc(100% - 32px); transition: opacity .3s, translate .5s var(--ease); }
+.toast { position: fixed; z-index: 60; left: 50%; bottom: 26px; translate: -50% 24px; padding: 14px 24px; border-radius: 99px; background: rgb(255 255 255 / .85); font-weight: 600; opacity: 0; pointer-events: none; width: max-content; max-width: calc(100% - 32px); transition: opacity .3s, translate .5s var(--ease); }
 .toast.is-on { opacity: 1; translate: -50% 0; }
 
 /* ---------- footer ---------- */
