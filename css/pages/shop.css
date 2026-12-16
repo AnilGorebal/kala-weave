@@ -1,0 +1,28 @@
+main { padding-bottom: var(--gap-section); }
+.filters { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.filters__tools { display: flex; gap: 10px; }
+.filters .input { min-height: 46px; border-radius: 99px; }
+.filters select.input { width: 208px; padding-left: 20px; }
+.search { position: relative; }
+.search .icon { position: absolute; left: 15px; top: 12px; pointer-events: none; }
+.search .input { padding-left: 46px; width: 200px; }
+#found { margin-bottom: 18px; }
+@media (max-width: 600px) {
+  .filters__tools { width: 100%; } .filters__tools > * { flex: 1; min-width: 0; } .search .input, .filters select.input { width: 100%; }
+  .filters .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding: 4px var(--pad); scrollbar-width: none; width: calc(100% + var(--pad) * 2); }
+  .filters .chip { flex: none; }
+}
+
+.item { width: min(960px, 100% - 28px); max-height: calc(100dvh - 28px); border-radius: var(--r-l); margin: auto; overflow: auto; }
+.item[open] { animation: rise .45s var(--ease); }
+@keyframes rise { from { transform: translateY(26px) scale(.97); opacity: 0; } }
+.item__in { display: grid; grid-template-columns: 1.05fr 1fr; }
+.item .product__pic { border-radius: calc(var(--r-l) - 12px); margin: 12px; aspect-ratio: auto; min-height: 440px; }
+.item__text { padding: 30px 34px 34px 20px; display: grid; gap: 18px; align-content: end; }
+.item__text h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.item__price { font-size: 1.6rem; font-weight: 650; font-stretch: 105%; }
+.item__facts { display: grid; gap: 0; }
+.item__facts div { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-top: 1px solid var(--line); }
+.item__facts dd { font-weight: 600; text-align: right; }
+.item__close { position: absolute; z-index: 3; right: 16px; top: 16px; background: rgb(255 255 255 / .7); }
+@media (max-width: 720px) { .item__in { grid-template-columns: 1fr; } .item .product__pic { min-height: 0; aspect-ratio: 1.15; } .item__text { padding: 8px 24px 26px; } }

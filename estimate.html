@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate cost: fabric scraps and custom pieces | Kala Weave</title>
+  <meta name="description" content="See what your fabric scraps are worth, or what it costs to have them made into a bag, pouf or cushion.">
+  <meta name="theme-color" content="#1c3a63">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/estimate.css">
+</head>
+<body data-page="estimate">
+  <script src="js/data/config.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/core/layout.js"></script>
+
+  <main id="main" class="estimate">
+    <div class="wrap">
+      <div class="panel glass" data-glass="10">
+        <div class="panel__head">
+          <h1>Estimate cost</h1>
+          <div class="seg" id="tabs" role="tablist" aria-label="What to estimate">
+            <i></i>
+            <button type="button" role="tab" id="tab-sell" aria-controls="form-sell">Sell my scraps</button>
+            <button type="button" role="tab" id="tab-make" aria-controls="form-make">Make something</button>
+          </div>
+        </div>
+
+        <div class="panel__body">
+          <div>
+            <form class="stack" id="form-sell" role="tabpanel" aria-labelledby="tab-sell">
+              <fieldset class="field"><legend class="label">Fabric</legend><div class="opts opts--fabric" id="e-fabric"></div></fieldset>
+              <div class="field"><label for="e-kg">Weight: <output id="e-kg-out" for="e-kg"></output></label><input class="range" type="range" id="e-kg" min="1" max="100" value="10"></div>
+              <fieldset class="field"><legend class="label">Condition</legend><div class="opts opts--three" id="e-condition"></div></fieldset>
+              <fieldset class="field"><legend class="label">Size of most pieces</legend><div class="opts opts--three" id="e-size"></div></fieldset>
+            </form>
+
+            <form class="stack" id="form-make" role="tabpanel" aria-labelledby="tab-make" hidden>
+              <div class="pair">
+                <div class="field"><label for="m-product">Product</label><select class="input" id="m-product"></select></div>
+                <div class="field"><span class="label" id="m-qty-label">Quantity</span>
+                  <div class="stepper stepper--big" role="group" aria-labelledby="m-qty-label"><button type="button" id="m-less" aria-label="One fewer"></button><input id="m-qty" type="number" inputmode="numeric" min="1" max="500" value="1" aria-labelledby="m-qty-label"><button type="button" id="m-more" aria-label="One more"></button></div></div>
+              </div>
+              <fieldset class="field"><legend class="label">Which cloth should we use?</legend><div class="opts opts--two">
+                <label class="opt"><input type="radio" name="own" value="no" checked><span><b>Kala Weave scraps</b><small>We choose and match them</small></span></label>
+                <label class="opt"><input type="radio" name="own" value="yes"><span><b>My own cloth</b><small>Its value comes off the price</small></span></label></div></fieldset>
+              <div class="stack" id="own-cloth" hidden>
+                <fieldset class="field"><legend class="label">Your fabric</legend><div class="opts opts--fabric" id="m-fabric"></div></fieldset>
+                <fieldset class="field"><legend class="label">Condition</legend><div class="opts opts--three" id="m-condition"></div></fieldset>
+              </div>
+            </form>
+          </div>
+
+          <aside class="result" id="result" aria-label="Your estimate">
+            <div class="result__pic" id="pic"></div>
+            <p class="muted" id="r-label"></p>
+            <p class="big" id="r-total" aria-live="polite"></p>
+            <dl class="bill" id="r-bill"></dl>
+            <a class="btn btn--wide" id="r-go" href="marketplace.html#sell"></a>
+            <p class="fine" id="r-note"></p>
+          </aside>
+        </div>
+      </div>
+    </div>
+    <a class="peek glass glass--solid" id="peek" href="#result"><span id="peek-label"></span><strong class="num" id="peek-total"></strong></a>
+  </main>
+
+  <script src="js/data/products.js"></script>
+  <script src="js/data/fabrics.js"></script>
+  <script src="js/core/fabric.js"></script>
+  <script src="js/core/glass.js"></script>
+  <script src="js/core/pricing.js"></script>
+  <script src="js/core/options.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/cart.js"></script>
+  <script src="js/core/product-card.js"></script>
+  <script src="js/pages/estimate.js"></script>
+</body>
+</html>

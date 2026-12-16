@@ -1,0 +1,40 @@
+main { padding-bottom: var(--gap-section); }
+.market-head { grid-template-columns: 1fr auto; align-items: end; gap: 28px 40px; }
+.market-head > div:first-child { display: grid; gap: 18px; }
+@media (max-width: 760px) { .market-head { grid-template-columns: 1fr; } .market-head .seg { justify-self: stretch; } }
+
+.filters { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.filters select.input { min-height: 46px; border-radius: 99px; width: 200px; padding-left: 20px; }
+#lot-found { margin-bottom: 18px; }
+
+/* ---------- lots ---------- */
+.lots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+.lot { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-m); background: rgb(255 255 255 / .6); overflow: hidden; }
+.lot__pic { position: relative; height: 230px; background: linear-gradient(180deg, #e9eff6, #cad7e5); overflow: hidden; }
+.lot__pic canvas, .lot__pic img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease); }
+.lot:hover .lot__pic > * { scale: 1.04; }
+.lot__flag { position: absolute; left: 12px; top: 12px; padding: 6px 13px; border-radius: 99px; background: rgb(255 255 255 / .84); font-size: .84rem; font-weight: 600; }
+.lot:hover .lot__pic .lot__flag { scale: 1; }
+.lot__flag--mine { background: var(--ink); color: #fff; }
+.lot__text { padding: 18px 20px 20px; display: grid; gap: 14px; align-content: space-between; }
+.lot__text h2 { font-size: 1.16rem; font-stretch: 100%; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; overflow-wrap: anywhere; }
+.lot__meta { display: grid; gap: 2px; margin-top: 6px; }
+.lot__foot { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+.lot__price { font-size: 1.36rem; font-weight: 700; font-stretch: 104%; letter-spacing: -.02em; line-height: 1.2; }
+.lot__price small { font-size: .9rem; font-weight: 450; letter-spacing: 0; color: var(--ink-2); }
+
+/* ---------- sell ---------- */
+.sell { display: grid; grid-template-columns: 1fr 380px; gap: clamp(28px, 4vw, 64px); align-items: start; }
+.sell__fields { display: grid; gap: 30px; }
+.sell legend { margin-bottom: 10px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.photo { display: flex; align-items: center; gap: 12px; padding: 20px; border-radius: var(--r-s); border: 1.5px dashed rgb(20 36 61 / .45); cursor: pointer; font-weight: 600; transition: background .2s; }
+.photo:hover { background: rgb(255 255 255 / .5); }
+.photo:focus-within { outline: 3px solid var(--denim); outline-offset: 3px; }
+.sell__side { position: sticky; top: 100px; border-radius: var(--r-l); padding: 12px; }
+.sell__side .lot__pic { border-radius: 25px; height: 250px; }
+.sell__sum { padding: 20px 14px 14px; display: grid; gap: 8px; }
+.sell__worth { font-size: 2rem; font-weight: 700; font-stretch: 104%; letter-spacing: -.025em; line-height: 1.1; }
+.sell__line { display: flex; justify-content: space-between; padding: 14px 0; margin-top: 8px; border-top: 1px solid var(--line); }
+@media (max-width: 1000px) { .sell { grid-template-columns: 1fr; } .sell__side { position: static; } }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; gap: 30px; } }

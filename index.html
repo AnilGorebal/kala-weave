@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kala Weave: bags, furniture and décor made from fabric scraps</title>
+  <meta name="description" content="Kala Weave collects unused fabric offcuts from tailors, boutiques and mills in Koramangala, Bengaluru, and turns them into bags, furniture and décor.">
+  <meta name="theme-color" content="#dfe7f0">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body data-page="home">
+  <script src="js/data/config.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/core/layout.js"></script>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-label="Scraps of cloth turning into finished products">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <img class="hero__still" id="hero-still" alt="" hidden>
+
+      <div class="hero__text">
+        <h1>Every thread has a soul.</h1>
+        <p class="lead">We collect the cloth that tailors, boutiques and mills throw away, and stitch it into bags, furniture and décor.</p>
+        <div class="row">
+          <a class="btn" href="marketplace.html#sell">Sell your scraps</a>
+          <a class="btn btn--quiet" href="shop.html">Shop products</a>
+        </div>
+      </div>
+
+      <a class="hero__tag glass" id="hero-tag" data-glass="4" href="shop.html">
+        <small id="hero-count"></small>
+        <strong id="hero-name"></strong>
+        <strong id="hero-price"></strong>
+      </a>
+
+      <div class="hero__bar glass" data-glass="4">
+        <div class="hero__pick" id="hero-pick" role="group" aria-label="Choose a product to watch being made"></div>
+        <button class="icon-btn" id="hero-pause" type="button"></button>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap why">
+        <h2>Clean cloth goes to landfill <em>every single day.</em></h2>
+        <div class="why__side">
+          <p class="lead">Offcuts leave the cutting table clean. Nobody collects them, so they go out with wet garbage and can never be used again. We pick them up first.</p>
+          <dl>
+            <div><dt class="num">7.07 million t</dt><dd class="muted">of textile waste discarded in India each year</dd></div>
+            <div><dt class="num">18 t a day</dt><dd class="muted">from Koramangala alone, where we are starting</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="What you can do here">
+      <div class="doors">
+        <a class="door" href="marketplace.html#sell">
+          <canvas id="door-scraps" aria-hidden="true"></canvas>
+          <span class="door__card glass" data-glass="7"><strong>Sell your scraps</strong><span>Offcuts, end rolls and old clothes, paid by the kilo.</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="door" href="marketplace.html">
+          <img src="assets/photos/colour-block.webp" alt="Cotton panels in orange, blue, red and cream stitched side by side" loading="lazy">
+          <span class="door__card glass" data-glass="7"><strong>Buy scraps</strong><span>Sorted lots for makers and students.</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="door" href="shop.html">
+          <img src="assets/photos/sofa-cover.webp" alt="Sofa under a patchwork cover with two matching cushions" loading="lazy">
+          <span class="door__card glass" data-glass="7"><strong>Shop products</strong><span>Finished pieces, ready to use.</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rail-title" style="padding-bottom: clamp(60px, 8vw, 120px)">
+      <div class="wrap section-head">
+        <h2 id="rail-title">Made from leftovers</h2>
+        <a class="link" href="shop.html">See all <span id="rail-count"></span> products</a>
+      </div>
+      <div class="rail" id="rail" tabindex="0" role="region" aria-label="Featured products"></div>
+    </section>
+
+    <section class="section process on-dark" id="process">
+      <div class="wrap process__grid">
+        <div class="process__side">
+          <h2>From cutting table to living room</h2>
+          <p class="lead">Every piece goes through the same eight steps, in the same order.</p>
+          <img src="assets/photos/rag-weave.webp" alt="Close-up of a rug woven from torn cloth strips" loading="lazy">
+        </div>
+        <ol class="steps" id="steps">
+          <li><h3>Collect and inspect</h3><p>Weekly pickup from tailors, boutiques and upholstery shops.</p></li>
+          <li><h3>Sort, wash and dry</h3><p>By fabric, weight and colour.</p></li>
+          <li><h3>Cut, strip or shred</h3><p>Big pieces become panels, narrow ones become strips, the rest becomes stuffing.</p></li>
+          <li><h3>Pattern and colour-block</h3><p>Scraps are laid out until the colours work together.</p></li>
+          <li><h3>Stitch, weave or braid</h3><p>Local stitchers and weavers join the pieces.</p></li>
+          <li><h3>Stuff, line or frame</h3><p>Cushions are filled, bags are lined, dividers are framed.</p></li>
+          <li><h3>Inspect and stress-test</h3><p>Seams and handles are pulled before anything leaves.</p></li>
+          <li><h3>Trim and finish</h3><p>Zips, buttons and handles go on, then it is ready for you.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="quick" aria-labelledby="quick-title">
+      <div class="wrap">
+        <div class="quick__card glass" data-glass="9">
+          <div class="quick__form">
+            <h2 id="quick-title">What are your scraps worth?</h2>
+            <div class="field">
+              <label for="q-fabric">Fabric</label>
+              <select class="input" id="q-fabric"></select>
+            </div>
+            <div class="field">
+              <label for="q-kg">Weight: <output id="q-kg-out" for="q-kg">10 kg</output></label>
+              <input class="range" type="range" id="q-kg" min="1" max="50" value="10">
+            </div>
+          </div>
+          <div class="quick__out">
+            <p class="muted">You could earn about</p>
+            <p class="big" id="q-value" aria-live="polite"></p>
+            <p class="muted">For clean, medium-sized offcuts. Size and condition change the price.</p>
+            <a class="btn" id="q-link" href="estimate.html">Get a full estimate</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bulk">
+      <div class="wrap bulk">
+        <img src="assets/photos/sofa-cover.webp" alt="Patchwork sofa cover in indigo, coral, ochre and cream" loading="lazy">
+        <div class="bulk__text">
+          <h2>Furnishing a café, resort or office?</h2>
+          <p class="lead">Order cushions, dividers and wall pieces in quantity, made in colours that suit your space.</p>
+          <table>
+            <caption>Bulk discount</caption>
+            <tbody id="bulk-rows"></tbody>
+          </table>
+          <a class="btn" href="estimate.html#make">Estimate a bulk order</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data/products.js"></script>
+  <script src="js/data/fabrics.js"></script>
+  <script src="js/data/hero-patches.js"></script>
+  <script src="assets/hero/textures.js"></script>
+  <script src="js/core/fabric.js"></script>
+  <script src="js/core/glass.js"></script>
+  <script src="js/core/pricing.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/cart.js"></script>
+  <script src="js/core/product-card.js"></script>
+  <script src="js/pages/hero.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

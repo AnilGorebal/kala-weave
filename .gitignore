@@ -1,0 +1,10 @@
+# Source material: large files, including the business plan and budget. Keep private.
+doc/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/
+*.log

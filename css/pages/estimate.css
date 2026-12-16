@@ -1,0 +1,34 @@
+/* The calculator is one slab of glass lying on a patchwork quilt. */
+.estimate { position: relative; padding: 112px 0 clamp(48px, 7vw, 100px); isolation: isolate; }
+.estimate::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #31527d url("../../assets/photos/patchwork.webp") center top / cover; }
+.panel { border-radius: var(--r-l); padding: clamp(20px, 3.4vw, 44px); background: linear-gradient(180deg, rgb(247 250 253 / .8), rgb(238 244 250 / .74)); }
+.panel .muted, .panel .fine, .panel .opt small { color: #303d54; }
+.panel__head { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; margin-bottom: clamp(24px, 3vw, 40px); }
+.panel h1 { font-size: clamp(2.3rem, 4.6vw, 4.2rem); }
+.seg { position: relative; background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px var(--line); }
+.panel__body { display: grid; grid-template-columns: 1fr 390px; gap: clamp(28px, 4vw, 60px); align-items: start; }
+.stack { display: grid; gap: 28px; }
+.stack legend { margin-bottom: 10px; }
+.pair { display: grid; grid-template-columns: 1fr auto; gap: 16px; }
+.opts--two { grid-template-columns: 1fr 1fr; }
+.stepper--big { border-radius: var(--r-s); background: rgb(255 255 255 / .85); }
+.stepper--big button { height: 52px; width: 48px; }
+.stepper--big input { width: 54px; height: 52px; border: 0; background: none; text-align: center; font-weight: 600; appearance: textfield; -moz-appearance: textfield; }
+.stepper--big input::-webkit-inner-spin-button { display: none; }
+
+.result { position: sticky; top: 100px; display: grid; gap: 10px; padding: 14px 24px 24px; border-radius: 28px; background: rgb(255 255 255 / .86); }
+.result__pic { position: relative; height: 210px; margin: 0 -10px 8px; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #e9eff6, #cad7e5); }
+.result__pic canvas { width: 100%; height: 100%; }
+.result .product__pic { height: 100%; aspect-ratio: auto; border-radius: 0; }
+.big { font-size: clamp(2rem, 3.1vw, 2.7rem); font-stretch: 100%; font-weight: 700; letter-spacing: -.035em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.bill { margin: 8px 0 10px; }
+.bill div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); font-size: .97rem; }
+.bill dd { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* phones and tablets: the running total, until the full result scrolls into view */
+.peek { display: none; }
+@media (max-width: 1040px) {
+  .peek { position: fixed; z-index: 30; left: 14px; right: 14px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px; line-height: 1.25; border-radius: 99px; transition: translate .5s var(--ease), visibility 0s; }
+  .peek strong { white-space: nowrap; font-size: 1.2rem; letter-spacing: -.02em; }
+  .peek.is-away { translate: 0 90px; visibility: hidden; transition: translate .5s var(--ease), visibility 0s .5s; }
+  .panel__body { grid-template-columns: 1fr; } .result { position: static; } }
+@media (max-width: 560px) { .panel__head .seg { width: 100%; } .panel__head .seg button { padding: 0 8px; font-size: .95rem; } .pair { grid-template-columns: 1fr; } .stepper--big { justify-self: start; } .wrap { width: calc(100% - 20px); } }
