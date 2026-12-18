@@ -69,6 +69,8 @@ To add a product, put `my-product.webp` in `assets/products/` and add a line wit
 
 ## Browser notes
 
+GitHub Pages lets browsers keep each file for 10 minutes. Every CSS and JS link in the pages ends in `?v=2` so that visitors get the new files after an update: when you publish changes, raise the number in all the `.html` files (for example, replace `?v=2` with `?v=3` everywhere). The pages themselves can still take up to 10 minutes to refresh; Ctrl+F5 loads them at once.
+
 Edge refraction on the glass works in Chrome and Edge. Safari and Firefox show frosted glass instead. Visitors who ask their device for less motion see the finished product, not the animation.
 
 The Archivo font is licensed under the SIL Open Font License 1.1.
