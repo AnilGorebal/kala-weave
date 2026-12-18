@@ -69,6 +69,10 @@
             <div class="field"><label for="f-place">Pickup area</label><input class="input" id="f-place" maxlength="40" placeholder="Koramangala" autocomplete="address-level3" required></div>
             <div class="field"><label for="f-phone">Phone number</label><input class="input" id="f-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98765 43210" required></div>
           </div>
+          <fieldset class="field pickup"><legend class="label">When should we collect?</legend>
+            <label class="sr" for="f-day">Pickup day</label><select class="input" id="f-day"></select>
+            <div class="opts opts--three" id="f-slot" aria-label="Pickup time"></div>
+          </fieldset>
           <div class="field">
             <label class="photo" for="f-photo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m4 16 5-5 4 4 2-2 5 5"/></svg><span id="photo-text">Add a photo (optional)</span><input class="sr" id="f-photo" type="file" accept="image/*"></label>
           </div>
@@ -79,7 +83,9 @@
           <div class="sell__sum">
             <p class="muted">Suggested price</p>
             <p class="sell__worth num" id="suggest"></p>
+            <div class="sell__perks" id="sell-perks"></div>
             <p class="sell__line"><span>You would receive</span><strong class="num" id="receive"></strong></p>
+            <p class="earn" id="sell-earn"></p>
             <button class="btn btn--wide" id="sell-submit" type="submit">List my scraps</button>
             <p class="fine" id="sell-note">For now, listings are saved in this browser only. Your phone number is never shown.</p>
           </div>
@@ -90,11 +96,14 @@
 
   <script src="js/data/products.js"></script>
   <script src="js/data/fabrics.js"></script>
+  <script src="js/data/rewards.js"></script>
   <script src="js/core/fabric.js"></script>
   <script src="js/core/glass.js"></script>
   <script src="js/core/pricing.js"></script>
   <script src="js/core/options.js"></script>
   <script src="js/core/store.js"></script>
+  <script src="js/core/rewards.js"></script>
+  <script src="js/core/qr.js"></script>
   <script src="js/core/cart.js"></script>
   <script src="js/pages/marketplace.js"></script>
 </body>

@@ -41,6 +41,14 @@ KW.store = (function () {
       write("listings", read("listings").filter(function (l) { return l.id !== id; }));
       KW.store.setQty("lot:" + id, 0);
     },
-    lots: function () { return read("listings").concat(KW.sampleLots); }
+    lots: function () { return read("listings").concat(KW.sampleLots); },
+
+    /* Orders placed from this browser, newest first: { ref, t, total, items: [{ name, qty, total, img | fabric }] }.
+       Where an order has got to is worked out from t on the tracking page. */
+    orders: function () { return read("orders"); },
+    addOrder: function (o) {
+      write("orders", [o].concat(read("orders")).slice(0, 30));
+      document.dispatchEvent(new CustomEvent("kw:orders"));
+    }
   };
 })();

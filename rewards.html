@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rewards: points, scratch cards and money off | Kala Weave</title>
+  <meta name="description" content="Earn points, scratch cards and money off every time you buy from Kala Weave or sell us your fabric scraps.">
+  <!-- Link preview for WhatsApp, Instagram, LinkedIn and others. These need full web addresses. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kala Weave">
+  <meta property="og:title" content="Kala Weave rewards">
+  <meta property="og:description" content="Earn points, scratch cards and money off every time you buy from Kala Weave or sell us your fabric scraps.">
+  <meta property="og:url" content="https://anilgorebal.github.io/kala-weave/rewards.html">
+  <meta property="og:image" content="https://anilgorebal.github.io/kala-weave/assets/brand/share-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Patchwork pouf surrounded by scraps of cloth, with the Kala Weave logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#dfe7f0">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/rewards.css">
+</head>
+<body data-page="rewards">
+  <script src="js/data/config.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/core/layout.js"></script>
+
+  <main id="main" class="wrap">
+    <div class="page-head rw-head">
+      <div>
+        <h1>Rewards</h1>
+        <p class="lead">Points, scratch cards and money off, every time you buy from us or sell us your scraps.</p>
+      </div>
+      <div class="seg glass" data-glass="5" id="tabs" role="tablist" aria-label="Rewards for">
+        <i></i>
+        <button type="button" role="tab" id="tab-shop" aria-controls="rw-panel">Shopping</button>
+        <button type="button" role="tab" id="tab-sell" aria-controls="rw-panel">Selling scraps</button>
+      </div>
+    </div>
+
+    <section class="wallet" aria-label="Your points">
+      <div class="wallet__main">
+        <p class="wallet__label" id="wallet-label">Your points</p>
+        <p class="wallet__points num" id="points"></p>
+        <p class="wallet__worth" id="worth"></p>
+      </div>
+      <dl class="wallet__stats" id="stats"></dl>
+      <div class="wallet__id">
+        <p>Your rewards ID <strong class="num" id="member-id"></strong></p>
+        <button class="btn btn--small btn--light" type="button" id="copy-id">Copy ID</button>
+      </div>
+    </section>
+
+    <div id="rw-panel" role="tabpanel" aria-labelledby="tab-shop">
+      <section class="rw-sec" id="spend" aria-labelledby="spend-title" hidden>
+        <div class="rw-sec__head"><h2 id="spend-title">Use your seller points</h2><p class="muted">Each point is worth ₹1.</p></div>
+        <div class="spend">
+          <div>
+            <h3>Free products</h3>
+            <p class="muted spend__lead">Pick one and we bring it to your next scrap pickup.</p>
+            <div class="freebies" id="freebies"></div>
+          </div>
+
+          <form class="bank glass glass--solid" data-glass="8" id="bank-form" novalidate>
+            <h3>Send to your bank</h3>
+            <p class="muted" id="bank-note"></p>
+            <div class="field"><label for="b-points">Points to send</label><input class="input" id="b-points" type="number" inputmode="numeric" step="1"></div>
+            <fieldset class="field"><legend class="label">Send it by</legend>
+              <div class="opts opts--two">
+                <label class="opt"><input type="radio" name="b-method" value="upi" checked><span><b>UPI</b><small>GPay, PhonePe, Paytm</small></span></label>
+                <label class="opt"><input type="radio" name="b-method" value="bank"><span><b>Bank transfer</b><small>Account number and IFSC</small></span></label>
+              </div>
+            </fieldset>
+            <div class="field" id="b-upi-row"><label for="b-upi">UPI ID</label><input class="input" id="b-upi" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="name@okaxis"></div>
+            <div class="bank__rows" id="b-bank-rows" hidden>
+              <div class="field"><label for="b-name">Account holder's name</label><input class="input" id="b-name" autocomplete="name" maxlength="60"></div>
+              <div class="field"><label for="b-acc">Account number</label><input class="input" id="b-acc" inputmode="numeric" autocomplete="off" maxlength="20"></div>
+              <div class="field"><label for="b-acc2">Account number again</label><input class="input" id="b-acc2" inputmode="numeric" autocomplete="off" maxlength="20"></div>
+              <div class="field"><label for="b-ifsc">IFSC code</label><input class="input bank__ifsc" id="b-ifsc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11" placeholder="SBIN0001234"></div>
+            </div>
+            <p class="bank__line"><span>You receive</span><strong class="num" id="b-receive"></strong></p>
+            <button class="btn btn--wide" type="submit" id="b-submit">Request payout on WhatsApp</button>
+            <p class="fine">WhatsApp opens with your details filled in. Press send, and we pay you once we have checked your pickups. Your bank details are not saved on this site.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="rw-sec" aria-labelledby="cards-title">
+        <div class="rw-sec__head"><h2 id="cards-title">Scratch cards</h2><p class="muted" id="cards-note"></p></div>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <section class="rw-sec" aria-labelledby="coupons-title">
+        <div class="rw-sec__head"><h2 id="coupons-title">Your coupons</h2><p class="muted" id="coupons-note"></p></div>
+        <div class="coupons" id="coupons"></div>
+      </section>
+
+      <section class="rw-sec" aria-labelledby="miles-title">
+        <div class="rw-sec__head"><h2 id="miles-title">Milestones</h2><p class="muted" id="miles-note"></p></div>
+        <ol class="miles" id="miles"></ol>
+      </section>
+
+      <section class="rw-sec" aria-labelledby="earn-title">
+        <div class="rw-sec__head"><h2 id="earn-title">How to earn</h2></div>
+        <ul class="ways" id="ways"></ul>
+      </section>
+    </div>
+
+    <section class="rw-sec" aria-labelledby="log-title">
+      <div class="rw-sec__head"><h2 id="log-title">Points history</h2></div>
+      <ul class="log" id="log"></ul>
+    </section>
+
+    <p class="fine rw-fine">Your points, cards and coupons are saved in this browser, on this device. Every code you use goes into your WhatsApp message, and we confirm it in the chat before it counts. If you change phones, send us your rewards ID and we will carry your points over.</p>
+  </main>
+
+  <dialog class="scratch glass glass--solid" id="scratch" aria-labelledby="scratch-title">
+    <div class="scratch__head"><h2 id="scratch-title">Scratch to reveal</h2><button class="icon-btn" type="button" data-close><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Close</span></button></div>
+    <div class="scratch__card" id="scratch-card">
+      <div class="scratch__prize" id="scratch-prize" aria-hidden="true"></div>
+      <canvas class="scratch__cover" id="scratch-cover" aria-hidden="true"></canvas>
+    </div>
+    <p class="sr" id="scratch-result" role="status"></p>
+    <p class="fine" id="scratch-hint">Rub the cloth away with your finger or mouse.</p>
+    <button class="btn btn--quiet btn--wide" type="button" id="scratch-reveal">Reveal without scratching</button>
+  </dialog>
+
+  <script src="js/data/products.js"></script>
+  <script src="js/data/fabrics.js"></script>
+  <script src="js/data/rewards.js"></script>
+  <script src="js/core/fabric.js"></script>
+  <script src="js/core/glass.js"></script>
+  <script src="js/core/options.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/rewards.js"></script>
+  <script src="js/core/qr.js"></script>
+  <script src="js/core/cart.js"></script>
+  <script src="js/pages/rewards.js"></script>
+</body>
+</html>

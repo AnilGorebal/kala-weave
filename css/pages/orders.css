@@ -1,0 +1,58 @@
+main { padding-bottom: var(--gap-section); }
+.track-head { grid-template-columns: 1fr auto; align-items: end; gap: 28px 40px; }
+.track-head > div:first-child { display: grid; gap: 18px; }
+.find { display: flex; gap: 8px; padding: 6px; border-radius: 99px; width: min(460px, 100%); }
+.find .input { min-height: 48px; border-radius: 99px; padding-left: 20px; background: rgb(255 255 255 / .9); box-shadow: none; text-transform: uppercase; }
+.find .input::placeholder { text-transform: none; }
+.find .btn { min-height: 48px; }
+.find-msg { min-height: 1.5em; margin-bottom: 14px; color: var(--ink-2); }
+@media (max-width: 760px) { .track-head { grid-template-columns: 1fr; } .find { width: 100%; } }
+
+/* ---------- one order ---------- */
+.orders { display: grid; gap: 22px; }
+.order { display: grid; gap: 18px; padding: clamp(20px, 3vw, 34px); border-radius: var(--r-l); background: rgb(255 255 255 / .62); scroll-margin-top: 110px; transition: box-shadow .4s; }
+.order:focus { outline: none; }
+.order.is-found { box-shadow: 0 0 0 3px var(--marigold); }
+.order__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px 24px; }
+.order__ref { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: .02em; }
+.order__head .muted { margin-top: 6px; }
+.order__status { padding: 8px 16px; border-radius: 99px; background: var(--marigold); font-weight: 650; font-size: .94rem; }
+.order__status.is-done { background: #2c6a39; color: #fff; }
+.order__eta { font-size: 1.06rem; }
+
+/* timeline: across on wide screens, down on phones */
+.track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-block: 6px; }
+.step { position: relative; display: grid; gap: 12px; align-content: start; }
+.step::before { content: ""; position: absolute; top: 17px; left: 42px; right: -8px; height: 3px; border-radius: 3px; background: rgb(20 36 61 / .14); }
+.step:last-child::before { display: none; }
+.step.is-done::before { background: var(--ink); }
+.step__dot { position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .8); box-shadow: inset 0 0 0 2px rgb(20 36 61 / .2); }
+.step__dot .icon { width: 18px; height: 18px; stroke-width: 2.4; }
+.step.is-done .step__dot { background: var(--ink); color: #fff; box-shadow: none; }
+.step.is-now .step__dot { background: var(--marigold); color: var(--ink); box-shadow: 0 0 0 6px rgb(224 162 60 / .28); animation: beat 2.2s var(--ease) infinite; }
+@keyframes beat { 50% { box-shadow: 0 0 0 10px rgb(224 162 60 / .12); } }
+.step__text { display: grid; gap: 2px; }
+.step__text b { font-weight: 650; }
+.step__text span { color: var(--ink-2); font-size: .88rem; line-height: 1.35; }
+.step .step__note { margin-top: 4px; color: var(--ink); }
+.step:not(.is-done):not(.is-now) b { color: var(--ink-2); font-weight: 550; }
+@media (max-width: 760px) {
+  .track { grid-template-columns: 1fr; gap: 0; }
+  .step { grid-template-columns: 36px 1fr; column-gap: 16px; padding-bottom: 22px; }
+  .step::before { top: 40px; bottom: 4px; left: 16.5px; right: auto; width: 3px; height: auto; }
+}
+
+.order__impact { display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: var(--r-s); background: #e3efe2; color: #23502c; font-size: .95rem; }
+.order__impact .icon { color: #2c6a39; }
+
+/* items */
+.items { display: grid; gap: 2px; padding-top: 14px; border-top: 1px solid var(--line); }
+.items li { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 6px 0; }
+.item__pic { width: 52px; height: 52px; border-radius: 12px; overflow: hidden; background: #d8e2ed; }
+.item__pic img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+.item__pic i { display: block; width: 100%; height: 100%; background-size: 80px; }
+.items b { font-weight: 600; }
+
+.order__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; }
+
+.orders-empty { display: grid; gap: 12px; justify-items: start; padding: clamp(24px, 4vw, 40px); border-radius: var(--r-l); background: rgb(255 255 255 / .55); }

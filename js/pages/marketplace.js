@@ -11,7 +11,34 @@ document.addEventListener("DOMContentLoaded", function () {
     return "Hello Kala Weave, I have fabric scraps to sell:\n\n" + l.title +
       "\nFabric: " + KW.fabrics[l.fabric].name + "\nCondition: " + KW.conditions[l.condition].name + "\nSize: " + KW.sizes[l.size].name + ", " + KW.sizes[l.size].note.toLowerCase() +
       "\nWeight: " + l.kg + " kg\nMy price: " + money(l.priceKg) + " per kg, " + money(l.priceKg * l.kg) + " in total" +
-      "\nPickup area: " + l.place + "\nPhone: " + l.phone + "\n\nI will add a photo in this chat.";
+      "\nPickup area: " + l.place + (l.pickup ? "\nPickup time: " + l.pickup : "") + "\nPhone: " + l.phone + rewardLines(l.reward) + "\n\nI will add a photo in this chat.";
+  }
+
+  /* The rewards claimed with an offer, saved on the listing so a resend says the same. */
+  function rewardLines(r) {
+    if (!r) return "";
+    var out = [""];
+    if (r.bonus) out.push("Bonus: +" + money(r.rate) + " per kg, +" + money(r.bonus) + " (" + r.codes.join(", ") + ")");
+    if (r.cashed) out.push("Points to add to my payout: " + r.cashed + " (+" + money(r.cashed * KW.rewards.rules.pointValue) + ")");
+    r.gifts.forEach(function (g) { out.push("Gift to claim: " + g); });
+    if (r.bonus || r.cashed) out.push("Total to receive: " + money(r.total));
+    out.push("Rewards ID: " + r.id);
+    return "\n" + out.join("\n");
+  }
+
+  /* Bonus per kg, points to cash in and points earned, shown beside the sell form. */
+  var cash = false;
+  function sellQuote() {
+    var kg = Number($("#f-kg").value) || 0;
+    return KW.rewards.sellQuote(kg, (Number(price.value) || 0) * kg, cash);
+  }
+  function perks(q) {
+    var html = "";
+    if (q.bonus) html += '<p class="sell__line sell__line--perk"><span>Bonus, +' + money(q.rate) + " per kg</span><strong class=\"num\">+" + money(q.bonus) + "</strong></p>";
+    if (q.canCash) html += '<label class="check"><input type="checkbox" id="f-cash"' + (cash ? " checked" : "") + "><span>Add " + q.canCash + " of your " + q.balance + " seller points to this payout, +" + money(q.canCash * KW.rewards.rules.pointValue) + "</span></label>";
+    q.gifts.forEach(function (g) { html += '<p class="perk-gift">' + KW.icon("gift") + "<span>" + esc(g.label) + "</span></p>"; });
+    $("#sell-perks").innerHTML = html;
+    $("#sell-earn").innerHTML = KW.icon("gift") + "<span>This offer earns <b>" + q.earn + " points</b>" + (q.card ? " and a <b>scratch card</b>" : "") + "</span>";
   }
 
   function card(l) {
@@ -19,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return '<article class="lot"><div class="lot__pic">' +
       (l.photo ? '<img src="' + esc(l.photo) + '" alt="' + esc(l.title) + '">' : '<canvas data-lot="' + esc(l.id) + '" aria-hidden="true"></canvas>') +
       '<span class="lot__flag' + (mine ? " lot__flag--mine" : "") + '">' + (mine ? "Your listing" : "Sample") + "</span></div>" +
-      '<div class="lot__text"><div><h2>' + esc(l.title) + '</h2><div class="lot__meta muted"><span>' + esc(l.kg) + " kg of " + KW.fabrics[l.fabric].name.toLowerCase() + ", " + esc(l.place) + "</span><span>" + KW.conditions[l.condition].name + ", " + KW.sizes[l.size].name.toLowerCase() + "</span></div></div>" +
+      '<div class="lot__text"><div><h2>' + esc(l.title) + '</h2><div class="lot__meta muted"><span>' + esc(l.kg) + " kg of " + KW.fabrics[l.fabric].name.toLowerCase() + ", " + esc(l.place) + "</span><span>" + KW.conditions[l.condition].name + ", " + KW.sizes[l.size].name.toLowerCase() + "</span>" + (mine && l.pickup ? "<span>Pickup " + esc(l.pickup) + "</span>" : "") + "</div></div>" +
       '<div class="lot__foot"><p class="lot__price num">' + money(l.priceKg) + " <small>per kg</small><br><small>" + money(l.priceKg * l.kg) + " for the lot</small></p>" +
       (mine ? '<button class="btn btn--small btn--quiet" type="button" data-delete="' + esc(l.id) + '">Delete</button>'
         : sample ? '<span class="lot__example">Example only</span>'
@@ -50,6 +77,24 @@ document.addEventListener("DOMContentLoaded", function () {
   KW.options.plain($("#f-size"), "size", KW.sizes, known(KW.sizes, query.get("size"), "medium"));
   if (Number(query.get("kg")) > 0) $("#f-kg").value = Number(query.get("kg"));
 
+  /* Pickup: the next few days from tomorrow, rebuilt each time the form shows so the dates stay current. */
+  var slots = KW.config.pickupSlots;
+  KW.options.plain($("#f-slot"), "slot", slots, Object.keys(slots)[0]);
+  function dayName(d) { return d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }); }
+  function pickupDays() {
+    var sel = $("#f-day"), keep = sel.value, html = "";
+    for (var n = 1; n <= KW.config.pickupDays; n++) {
+      var d = new Date(); d.setDate(d.getDate() + n);
+      html += '<option value="' + dayName(d) + '">' + (n === 1 ? "Tomorrow, " : "") + dayName(d) + "</option>";
+    }
+    sel.innerHTML = html;
+    if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
+  }
+  function pickup() {
+    var s = slots[KW.options.value("slot")];
+    return $("#f-day").value + ", " + s.name.toLowerCase() + " (" + s.note + ")";
+  }
+
   var form = $("#sell-form"), price = $("#f-price"), priceTouched = false, photo = "";
   function choice() { return { fabric: KW.options.value("fabric"), condition: KW.options.value("condition"), size: KW.options.value("size"), kg: Number($("#f-kg").value) || 0 }; }
 
@@ -57,8 +102,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var c = choice(), perKg = KW.pricing.scraps(c).perKg;
     $("#suggest").textContent = money(perKg) + " per kg";
     if (!priceTouched) price.value = Math.max(1, Math.round(perKg));
-    $("#receive").textContent = money((Number(price.value) || 0) * c.kg);
+    var q = sellQuote();
+    $("#receive").textContent = money(q.total);
+    perks(q);
   }
+  $("#sell-perks").addEventListener("change", function (e) { if (e.target.id === "f-cash") { cash = e.target.checked; preview(); $("#f-cash").focus(); } });
+  document.addEventListener("kw:rewards", function () { if (!$("#sell-panel").hidden) preview(); });
   function picture() {
     $("#preview").hidden = !!photo; $("#preview-img").hidden = !photo;
     if (photo) $("#preview-img").src = photo;
@@ -102,15 +151,19 @@ document.addEventListener("DOMContentLoaded", function () {
     e.preventDefault();
     var bad = Object.keys(rules).filter(function (id) { return !check(id); });
     if (bad.length) return $("#" + bad[0]).focus();
-    var c = choice();
+    var c = choice(), q = sellQuote();
     var listing = {
       id: "u" + Date.now().toString(36), mine: true, title: $("#f-title").value.trim(), fabric: c.fabric, condition: c.condition, size: c.size,
-      kg: c.kg, priceKg: Number(price.value), place: $("#f-place").value.trim(), phone: $("#f-phone").value.trim(), photo: photo
+      kg: c.kg, priceKg: Number(price.value), place: $("#f-place").value.trim(), phone: $("#f-phone").value.trim(), pickup: pickup(), photo: photo,
+      reward: { id: q.id, rate: q.rate, bonus: q.bonus, codes: q.perKg.map(function (x) { return x.id; }), cashed: q.cashed, total: q.total,
+        gifts: q.gifts.map(function (g) { return g.label + " (" + g.id + ")"; }) }
     };
     if (!KW.store.addListing(listing)) return KW.toast("Not saved: this browser is out of space. Try without the photo.");
-    form.reset(); photo = ""; priceTouched = false; $("#photo-text").textContent = "Add a photo (optional)"; preview();
+    var won = KW.rewards.offered(q);
+    form.reset(); photo = ""; priceTouched = false; cash = false; $("#photo-text").textContent = "Add a photo (optional)"; preview();
     chosen = ""; $("#lot-sort").value = "";
-    show(0); window.scrollTo({ top: 0 }); KW.toast(KW.config.whatsapp ? "Press send in WhatsApp to finish" : "Your scraps are listed");
+    show(0); window.scrollTo({ top: 0 });
+    KW.toast((KW.config.whatsapp ? "Press send in WhatsApp to finish. " : "Your scraps are listed. ") + "You earned " + won.earned + " points" + (won.card ? " and a scratch card" : ""));
     if (KW.config.whatsapp) window.open(KW.whatsapp(offer(listing)), "_blank", "noopener");
   });
 
@@ -127,7 +180,7 @@ document.addEventListener("DOMContentLoaded", function () {
     $("#market-title").textContent = i ? "Sell what you would throw away" : "Buy scraps by the lot";
     $("#market-lead").textContent = i ? "Tell us what is left over. We suggest a fair price, you decide what to ask." : "Offcuts from tailors, boutiques and weavers around " + KW.config.area + ", sorted by fabric.";
     if (ready) history.replaceState(null, "", location.pathname + location.search + (i ? "#sell" : ""));
-    if (i) { preview(); picture(); } else render();
+    if (i) { pickupDays(); preview(); picture(); } else render();
   });
   show(location.hash === "#sell" ? 1 : 0); ready = true;
   window.addEventListener("hashchange", function () { show(location.hash === "#sell" ? 1 : 0); });

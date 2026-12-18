@@ -1,0 +1,85 @@
+/* About us, questions, and returns and privacy: reading pages. */
+main { padding-bottom: var(--gap-section); }
+.info-head { max-width: 900px; }
+.info-sec { margin-top: clamp(56px, 7vw, 100px); }
+.info-sec > h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); margin-bottom: 14px; }
+.info-sec > .lead { margin-bottom: 26px; }
+.prose { max-width: 46em; display: grid; gap: 14px; }
+.prose p, .prose li { line-height: 1.6; }
+.prose ul { display: grid; gap: 8px; padding-left: 1.2em; list-style: disc; }
+.prose h3 { margin-top: 18px; }
+.prose a, .faq a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- about ---------- */
+.about-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.about-hero img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-l); box-shadow: 0 30px 60px -30px rgb(16 34 60 / .55); }
+@media (max-width: 860px) { .about-hero { grid-template-columns: 1fr; } }
+
+.cards-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+.tile { display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: var(--r-m); background: rgb(255 255 255 / .6); }
+.tile b { font-size: 1.12rem; font-weight: 650; line-height: 1.25; }
+.tile .muted { line-height: 1.5; }
+.tile .icon { color: var(--madder); }
+
+.pair-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.big-card { padding: clamp(24px, 3.4vw, 40px); border-radius: var(--r-l); display: grid; gap: 12px; align-content: start; }
+.big-card h3 { font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: inherit; opacity: .8; }
+.big-card p { font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 650; font-stretch: 105%; letter-spacing: -.015em; line-height: 1.25; }
+.big-card--dark { background: radial-gradient(120% 140% at 0% 0%, #2d5487, var(--denim-deep) 62%); color: #fff; }
+.big-card--cream { background: var(--cream); }
+@media (max-width: 760px) { .pair-cards { grid-template-columns: 1fr; } }
+
+/* the circle: who gives what */
+.loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; counter-reset: loop; }
+.loop li { position: relative; display: grid; gap: 6px; align-content: start; padding: 22px 18px; border-radius: var(--r-m); background: rgb(255 255 255 / .6); }
+.loop li::before { counter-increment: loop; content: counter(loop); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+.loop b { font-weight: 650; }
+.loop .muted { font-size: .9rem; line-height: 1.45; }
+@media (max-width: 1000px) { .loop { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .loop { grid-template-columns: 1fr; } }
+
+.money { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.money li { display: grid; gap: 6px; align-content: start; padding: 24px; border-radius: var(--r-m); background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.money strong { font-size: 1.5rem; font-weight: 700; font-stretch: 106%; letter-spacing: -.02em; color: var(--denim); }
+.money b { font-weight: 650; font-size: 1.08rem; }
+
+.ticks { display: grid; gap: 10px; }
+.ticks li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; line-height: 1.5; }
+.ticks .icon { width: 22px; height: 22px; color: #2c6a39; margin-top: 1px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+.two-col h3 { margin-bottom: 14px; }
+@media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+
+.sdg { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: clamp(24px, 3.4vw, 40px); border-radius: var(--r-l); background: #b98a2e; color: #fff; }
+.sdg__num { font-size: clamp(3.4rem, 8vw, 6rem); font-weight: 700; font-stretch: 112%; line-height: .9; letter-spacing: -.04em; }
+.sdg p { max-width: 44em; line-height: 1.55; }
+.sdg b { display: block; font-size: 1.3rem; margin-bottom: 6px; }
+@media (max-width: 560px) { .sdg { grid-template-columns: 1fr; } }
+
+.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+.person { display: grid; gap: 10px; justify-items: start; padding: 22px; border-radius: var(--r-m); background: rgb(255 255 255 / .6); }
+.person__face { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--denim); color: #fff; font-size: 1.6rem; font-weight: 700; }
+.person__face img { width: 100%; height: 100%; object-fit: cover; }
+.person b { font-size: 1.08rem; font-weight: 650; }
+
+.contact { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* ---------- questions ---------- */
+.faq-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.faq { max-width: 880px; }
+.faq h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 44px 0 12px; scroll-margin-top: 110px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 4px; font-weight: 600; font-size: 1.06rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 12px; height: 12px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); rotate: 45deg; translate: 0 -3px; transition: rotate .3s var(--ease), translate .3s var(--ease); }
+.faq details[open] summary::after { rotate: 225deg; translate: 0 3px; }
+.faq details > div { padding: 0 4px 20px; color: var(--ink-2); line-height: 1.6; max-width: 44em; display: grid; gap: 10px; }
+.faq-more { margin-top: 48px; display: grid; gap: 14px; justify-items: start; padding: clamp(22px, 3vw, 34px); border-radius: var(--r-l); background: rgb(255 255 255 / .6); max-width: 880px; }
+
+/* ---------- policies ---------- */
+.policy-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.policy { max-width: 880px; scroll-margin-top: 110px; }
+.policy > h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.updated { margin-top: 10px; }
+a.chip { display: inline-flex; align-items: center; }

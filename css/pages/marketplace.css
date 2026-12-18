@@ -28,6 +28,8 @@ main { padding-bottom: var(--gap-section); }
 .sell { display: grid; grid-template-columns: 1fr 380px; gap: clamp(28px, 4vw, 64px); align-items: start; }
 .sell__fields { display: grid; gap: 30px; }
 .sell legend { margin-bottom: 10px; }
+.pickup { gap: 12px; }
+.pickup select.input { max-width: 320px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .photo { display: flex; align-items: center; gap: 12px; padding: 20px; border-radius: var(--r-s); border: 1.5px dashed rgb(20 36 61 / .45); cursor: pointer; font-weight: 600; transition: background .2s; }
 .photo:hover { background: rgb(255 255 255 / .5); }
@@ -37,5 +39,9 @@ main { padding-bottom: var(--gap-section); }
 .sell__sum { padding: 20px 14px 14px; display: grid; gap: 8px; }
 .sell__worth { font-size: 2rem; font-weight: 700; font-stretch: 104%; letter-spacing: -.025em; line-height: 1.1; }
 .sell__line { display: flex; justify-content: space-between; padding: 14px 0; margin-top: 8px; border-top: 1px solid var(--line); }
+.sell__perks { display: grid; gap: 10px; }
+.sell__perks:not(:empty) { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.sell__perks .sell__line { margin: 0; padding: 0; border: 0; }
+#sell-earn { margin-bottom: 6px; }
 @media (max-width: 1000px) { .sell { grid-template-columns: 1fr; } .sell__side { position: static; } }
 @media (max-width: 560px) { .pair { grid-template-columns: 1fr; gap: 30px; } }

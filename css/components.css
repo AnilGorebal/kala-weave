@@ -18,12 +18,17 @@
 .icon-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; flex: none; transition: background .25s; }
 .icon-btn:hover { background: rgb(255 255 255 / .6); }
 .count { position: absolute; top: 2px; right: 0; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: var(--madder); color: #fff; font-size: .72rem; font-weight: 700; line-height: 19px; text-align: center; }
+.icon-btn[aria-current] { background: var(--ink); color: #fff; }
+.count--gold { background: var(--marigold); color: var(--ink); }
 .menu-btn { display: none; }
 .menu { position: fixed; top: 88px; right: 14px; left: 14px; z-index: 39; border-radius: var(--r-m); padding: 10px; display: grid; }
 .menu a { padding: 15px 18px; border-radius: 16px; font-size: 1.15rem; font-weight: 600; }
 .menu a:hover { background: rgb(255 255 255 / .7); }
 .menu a[aria-current] { background: var(--ink); color: #fff; }
+@media (max-width: 1100px) { .site-nav a { padding: 10px 11px; font-size: .92rem; } }
+@media (min-width: 901px) and (max-width: 1010px) { .brand__word { display: none; } }
 @media (max-width: 900px) { .site-nav { display: none; } .menu-btn { display: grid; } }
+@media (max-width: 420px) { .site-header { gap: 2px; padding-left: 16px; } .brand { gap: 9px; } .brand__word { width: 100px; } }
 @media (max-width: 360px) { .brand__word { display: none; } }
 
 /* ---------- buttons ---------- */
@@ -133,6 +138,35 @@ dialog::backdrop { background: rgb(16 34 60 / .34); }
 .line__total { font-weight: 600; }
 .line .stepper { margin-top: 8px; }
 .empty { display: grid; gap: 12px; justify-items: start; padding-block: 18px; }
+
+/* rewards in the bag and the sell form */
+.perks { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.perks select.input { min-height: 46px; }
+.check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: .95rem; line-height: 1.4; }
+.check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.perk-gift, .earn { display: flex; gap: 10px; align-items: center; font-size: .92rem; line-height: 1.35; }
+.perk-gift .icon, .earn .icon { width: 20px; height: 20px; color: var(--madder); }
+.perk-gift { font-weight: 600; }
+.earn { color: var(--ink-2); }
+.earn b { color: var(--ink); font-weight: 650; }
+.earn--leaf .icon { color: #2c6a39; }
+.drawer__foot .earn + .earn--leaf { margin-top: -6px; }
+.sums { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .95rem; }
+.sums div { display: flex; justify-content: space-between; }
+.sums dt { color: var(--ink-2); }
+.sums + .drawer__total { border-top: 0; padding-top: 4px; }
+.thanks { display: grid; gap: 12px; justify-items: start; padding-block: 18px; }
+.pay { display: grid; gap: 12px; width: 100%; margin-top: 6px; padding: 18px; border-radius: var(--r-m); background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.pay__title { font-weight: 600; }
+.pay__title strong { font-size: 1.3rem; font-stretch: 105%; letter-spacing: -.015em; }
+.pay__qr { width: min(220px, 100%); justify-self: center; }
+.pay__qr .qr { width: 100%; height: auto; }
+.pay__apps { display: flex; flex-wrap: wrap; gap: 8px; }
+.pay__id { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .95rem; overflow-wrap: anywhere; }
+.pay__id b { font-weight: 650; }
+.thanks__won { margin-top: 10px; font-weight: 600; color: var(--ink-2); font-size: .9rem; }
+.won { display: grid; gap: 8px; width: 100%; margin-bottom: 8px; }
+.won li { padding: 12px 16px; border-radius: var(--r-s); background: var(--cream); }
 
 .toast { position: fixed; z-index: 60; left: 50%; bottom: 26px; translate: -50% 24px; padding: 14px 24px; border-radius: 99px; background: rgb(255 255 255 / .85); font-weight: 600; opacity: 0; pointer-events: none; width: max-content; max-width: calc(100% - 32px); transition: opacity .3s, translate .5s var(--ease); }
 .toast.is-on { opacity: 1; translate: -50% 0; }
