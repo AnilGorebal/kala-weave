@@ -2,7 +2,8 @@
 document.addEventListener("DOMContentLoaded", function () {
   var $ = KW.$;
 
-  var featured = ["sling-bag", "floor-cushion", "room-divider", "wall-hanging", "backpack", "cushion-cover", "braided-rug", "pouch-set", "lampshade", "footstool"];
+  var featured = KW.products.filter(function (p) { return p.team; }).map(function (p) { return p.id; })   /* the team's prototypes first */
+    .concat(["sling-bag", "floor-cushion", "room-divider", "wall-hanging", "backpack", "cushion-cover", "braided-rug", "pouch-set", "lampshade", "footstool"]);
   $("#rail").innerHTML = featured.map(function (id) { return KW.productCard(KW.productById(id)); }).join("");
   $("#rail-count").textContent = KW.products.length;
 

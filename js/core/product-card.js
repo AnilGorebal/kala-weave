@@ -4,7 +4,7 @@ window.KW = window.KW || {};
 KW.wholeProducts = ["tote-bag", "pouf", "pet-bed", "soft-toy", "pouch-set", "wall-hanging", "rug", "braided-rug", "room-divider", "footstool", "bangles", "necklace", "tassel-earrings", "laptop-sleeve", "sling-bag", "floor-cushion", "cushion-cover", "diary-cover", "wall-pockets", "lap-desk", "yoga-mat"];
 
 KW.productImage = function (p, lazy) {
-  var cls = p.id === "pot-holders" ? "is-photo" : KW.wholeProducts.indexOf(p.id) > -1 ? "is-whole" : "";
+  var cls = p.team || p.id === "pot-holders" ? "is-photo" : KW.wholeProducts.indexOf(p.id) > -1 ? "is-whole" : "";
   return '<img class="' + cls + '" src="assets/products/' + p.id + '.webp" alt="" ' + (lazy === false ? "" : 'loading="lazy" ') + 'decoding="async">';
 };
 
